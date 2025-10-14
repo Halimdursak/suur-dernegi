@@ -1,0 +1,985 @@
+/* TEMEL AYARLAR */
+:root {
+    /* Renk paletini tanımlar */
+    --primary-color: #2e7d32;       /* Ana yeşil renk */
+    --secondary-color: #4caf50;     /* İkincil yeşil renk */
+    --light-green: #e8f5e9;         /* Açık yeşil arka plan */
+    --dark-green: #1b5e20;          /* Koyu yeşil başlıklar */
+    --white: #ffffff;               /* Beyaz */
+    --black: #333333;               /* Koyu gri/siyah metin */
+    --gray: #f5f5f5;                /* Açık gri arka plan */
+    --dark-gray: #757575;           /* Orta gri ikincil metin */
+}
+
+/* Tüm elementler için sıfırlama ve varsayılan ayarlar */
+* {
+    margin: 0;                      /* Kenar boşluklarını sıfırla */
+    padding: 0;                     /* İç boşlukları sıfırla */
+    box-sizing: border-box;          /* Padding ve border'ı genişliğe dahil et */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Varsayılan font */
+}
+
+/* SAYFA GÖVDESİ */
+body {
+    line-height: 1.6;               /* Satır aralığı */
+    color: var(--black);            /* Varsayılan metin rengi */
+    background-color: var(--white);  /* Arka plan rengi */
+    padding-top: 80px;              /* Header yüksekliği için boşluk */
+}
+
+/* KONTEYNER */
+.container {
+    width: 90%;                     /* Genişlik */
+    max-width: 1200px;              /* Maksimum genişlik */
+    margin: 0 auto;                 /* Ortala */
+    padding: 0 15px;                /* Yan boşluk */
+}
+
+/* BAŞLIKLAR */
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 15px;            /* Alt boşluk */
+    color: var(rgb(4, 178, 4));       /* Başlık rengi */
+}
+
+/* PARAGRAFLAR */
+p {
+    margin-bottom: 15px;            /* Paragraf alt boşluğu */
+}
+
+/* BAĞLANTILAR */
+a {
+    text-decoration: none;          /* Alt çizgiyi kaldır */
+    color: var(--primary-color);    /* Bağlantı rengi */
+}
+
+/* LİSTELER */
+ul {
+    list-style: none;               /* Madde işaretlerini kaldır */
+}
+
+/* RESİMLER */
+img {
+    max-width: 100%;                /* Maksimum genişlik */
+    height: auto;                   /* Orantılı yükseklik */
+}
+
+/* BÖLÜM BAŞLIKLARI */
+.section-title {
+    text-align: center;             /* Ortalanmış başlık */
+    font-size: 2.5rem;             /* Büyük yazı boyutu */
+    margin-bottom: 50px;            /* Alt boşluk */
+    position: relative;             /* Alt çizgi için pozisyon */
+    color: var(--dark-green);      /* Başlık rengi */
+}
+
+.section-title::after {
+    content: '';                    /* Boş içerik */
+    display: block;                 /* Blok element */
+    width: 80px;                    /* Çizgi genişliği */
+    height: 4px;                    /* Çizgi kalınlığı */
+    background-color: var(--primary-color); /* Çizgi rengi */
+    margin: 15px auto 0;           /* Ortala ve boşluk ver */
+}
+
+/* BUTONLAR */
+.btn-primary, .btn-secondary, .btn-small {
+    display: inline-block;          /* Satır içi blok */
+    padding: 12px 25px;             /* İç boşluk */
+    border-radius: 4px;             /* Köşe yuvarlaklığı */
+    font-weight: 600;               /* Kalın yazı */
+    text-align: center;             /* Ortalanmış metin */
+    cursor: pointer;                /* El işareti */
+    transition: all 0.3s ease;      /* Geçiş efekti */
+}
+
+/* BİRİNCİL BUTON */
+.btn-primary {
+    background-color: var(--primary-color); /* Arka plan */
+    color: var(--white);            /* Yazı rengi */
+    border: 2px solid var(--primary-color); /* Kenarlık */
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);    /* Hover rengi */
+    border-color: var(--dark-green);        /* Kenarlık rengi */
+}
+
+/* İKİNCİL BUTON */
+.btn-secondary {
+    background-color: transparent;  /* Şeffaf arka plan */
+    color: var(--primary-color);    /* Yazı rengi */
+    border: 2px solid var(--primary-color); /* Kenarlık */
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color); /* Hover rengi */
+    color: var(--white);            /* Yazı rengi */
+}
+
+/* KÜÇÜK BUTON */
+.btn-small {
+    padding: 8px 15px;              /* Daha küçük boyut */
+    font-size: 0.9rem;              /* Küçük yazı */
+}
+
+/* HEADER (ÜST KISIM) */
+header {
+    background-color: var(--white); /* Arka plan */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Gölge */
+    position: fixed;                /* Sabit pozisyon */
+    width: 100%;                    /* Tam genişlik */
+    top: 0;                         /* Üstte */
+    z-index: 1000;                  /* Üstte kalma önceliği */
+}
+
+/* LOGO */
+.logo {
+    display: flex;                  /* Esnek kutu */
+    align-items: center;            /* Dikeyde ortala */
+}
+
+.logo img {
+    height: 50px;                   /* Logo yüksekliği */
+    margin-right: 40px;             /* Sağ boşluk */
+}
+
+/* NAVİGASYON */
+nav ul {
+    display: flex;                  /* Yatay menü */
+    align-items: center;            /* Dikeyde ortala */
+}
+
+nav ul li {
+    margin-left: 25px;              /* Eleman arası boşluk */
+}
+
+nav ul li a {
+    color: var(--black);            /* Menü rengi */
+    font-weight: 500;               /* Orta kalınlık */
+    transition: color 0.3s ease;    /* Renk geçişi */
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);    /* Hover rengi */
+}
+
+/* BAĞIŞ BUTONU */
+.donate-btn {
+    background-color: var(--primary-color); /* Arka plan */
+    color: var(--white);            /* Yazı rengi */
+    border: none;                   /* Kenarlık yok */
+    padding: 10px 20px;             /* İç boşluk */
+    border-radius: 4px;             /* Köşe yuvarlaklığı */
+    font-weight: 600;               /* Kalın yazı */
+    cursor: pointer;                /* El işareti */
+    transition: background-color 0.3s ease; /* Geçiş efekti */
+}
+
+.donate-btn:hover {
+    background-color: var(--dark-green); /* Hover rengi */
+}
+
+/* MOBİL MENÜ */
+.mobile-menu {
+    display: none;                  /* Varsayılan gizli */
+    font-size: 1.5rem;              /* İkon boyutu */
+    cursor: pointer;                /* El işareti */
+    color: var(--primary-color);    /* İkon rengi */
+}
+
+/* HERO BÖLÜMÜ (ANA GÖRSELLİK) */
+.hero {
+    background-size: cover;         /* Resmi kapla */
+    background-position: center;     /* Ortala */
+    color: var(--white);            /* Yazı rengi */
+    padding: 200px 0 120px;         /* İç boşluk */
+    text-align: center;             /* Ortalanmış metin */
+    position: relative;             /* Pozisyon */
+}
+
+.hero h1 {
+    font-size: 3.2rem;              /* Büyük başlık */
+    margin-bottom: 25px;            /* Alt boşluk */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Metin gölgesi */
+    animation: fadeInDown 3s ease;  /* Animasyon */
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.hero-buttons {
+    display: flex;                  /* Butonları yan yana */
+    justify-content: center;        /* Ortala */
+    gap: 20px;                      /* Aralarında boşluk */
+    animation: fadeInUp 1s ease;    /* Animasyon */
+}
+
+/* ANİMASYONLAR */
+@keyframes fadeIn {
+    from { opacity: 0; }            /* Başlangıç */
+    to { opacity: 1; }              /* Bitiş */
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px); /* Yukarıdan gel */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);   /* Normal pozisyon */
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Aşağıdan gel */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);   /* Normal pozisyon */
+    }
+}
+
+/* HAKKIMIZDA BÖLÜMÜ */
+.about {
+    padding: 80px 0;                /* İç boşluk */
+    background-color: var(--light-green); /* Açık yeşil arka plan */
+}
+
+.about-content {
+    display: flex;                  /* İçeriği yan yana */
+    align-items: center;            /* Dikeyde ortala */
+    gap: 50px;                      /* Elemanlar arası boşluk */
+}
+
+.about-text {
+    flex: 1;                        /* Esnek genişlik */
+}
+
+.about-image {
+    flex: 1;                        /* Esnek genişlik */
+    border-radius: 8px;             /* Köşe yuvarlaklığı */
+    overflow: hidden;               /* Taşan kısımları gizle */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Gölge efekti */
+}
+
+/* YARDIM FAALİYETLERİ */
+.activities {
+    padding: 80px 0;                /* İç boşluk */
+}
+
+.activity-section {
+    margin-bottom: 60px;            /* Bölümler arası boşluk */
+}
+
+.activity-section h3 {
+    font-size: 1.8rem;              /* Başlık boyutu */
+    color: var(--dark-green);       /* Başlık rengi */
+    margin-bottom: 30px;            /* Alt boşluk */
+    text-align: center;             /* Ortalanmış */
+    position: relative;             /* Alt çizgi için */
+    padding-bottom: 15px;           /* İç boşluk */
+}
+
+.activity-section h3::after {
+    content: '';                    /* Boş içerik */
+    display: block;                 /* Blok element */
+    width: 60px;                    /* Çizgi genişliği */
+    height: 3px;                    /* Çizgi kalınlığı */
+    background-color: var(--primary-color); /* Çizgi rengi */
+    margin: 15px auto 0;           /* Ortala ve boşluk */
+}
+
+/* ACTIVITY SLIDER */
+.activity-slider {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.slider-container {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.slider-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.slider-slide.active {
+    opacity: 1;
+}
+
+.slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    color: white;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.slider-prev, .slider-next {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-prev:hover, .slider-next:hover {
+    background-color: var(--dark-green);
+    transform: scale(1.1);
+}
+
+.activity-description {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--dark-gray);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BOYKOT GALERİSİ */
+.boycott {
+    padding: 100px 0;               /* İç boşluk */
+    background-color: var(--light-green); /* Açık yeşil arka plan */
+    position: relative;             /* Pozisyon */
+}
+
+.section-subtitle {
+    text-align: center;             /* Ortalanmış */
+    font-size: 1.2rem;              /* Yazı boyutu */
+    color: var(--dark-green);       /* Yazı rengi */
+    margin: -30px auto 50px;        /* Boşluk ayarı */
+    font-style: italic;             /* İtalik */
+    max-width: 600px;               /* Maksimum genişlik */
+}
+
+.boycott-gallery {
+    max-width: 1000px;              /* Maksimum genişlik */
+    margin: 0 auto;                 /* Ortala */
+    position: relative;             /* Pozisyon */
+}
+
+.gallery-container {
+    position: relative;             /* Pozisyon */
+    height: 500px;                  /* Sabit yükseklik */
+    overflow: hidden;               /* Taşanları gizle */
+    border-radius: 10px;            /* Köşe yuvarlaklığı */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Gölge */
+}
+
+.gallery-slide {
+    position: absolute;             /* Pozisyon */
+    width: 100%;                    /* Tam genişlik */
+    height: 100%;                   /* Tam yükseklik */
+    opacity: 0;                     /* Başlangıçta gizli */
+    transition: opacity 0.8s ease, transform 0.8s ease; /* Geçiş efekti */
+    transform: scale(0.95);         /* Küçültülmüş */
+}
+
+.gallery-slide.active {
+    opacity: 1;                     /* Görünür */
+    transform: scale(1);            /* Normal boyut */
+}
+
+.gallery-slide img {
+    width: 100%;                    /* Tam genişlik */
+    height: 100%;                   /* Tam yükseklik */
+    object-fit: cover;              /* Resmi kapla */
+    object-position: center;        /* Ortala */
+}
+
+/* GALERİ KONTROLLERİ */
+/* RESİMLER - GÜNCELLENMİŞ KISIM */
+.foto-cerceve {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  background-color: var(--light-green); /* Açık yeşil arka plan */
+  border-radius: 10px;               /* Köşe yuvarlaklığı */
+  padding: 15px;                     /* İç boşluk */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Gölge efekti */
+  max-width: 100%;                   /* Konteyner genişliği */
+}
+
+.foto {
+  width: auto;                       /* Orijinal genişlik */
+  height: auto;                      /* Orijinal yükseklik */
+  max-width: 100%;                   /* Konteyneri aşmaz */
+  max-height: 80vh;                  /* Ekran yüksekliğinin %80'ini aşmaz */
+  object-fit: contain;               /* Orijinal oranı korur */
+  border-radius: 8px;                /* Hafif yuvarlak köşe */
+}
+
+/* Aktivite Slider için Özel Ayarlar */
+.slider-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;               /* Slider'da orijinal oran */
+  object-position: center;
+}
+
+/* Galeri için Özel Ayarlar */
+.gallery-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;               /* Galeride orijinal oran */
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 768px) {
+  .foto {
+    max-height: 60vh;                /* Mobilde daha küçük */
+  }
+  .foto-cerceve {
+    padding: 10px;                   /* Daha az boşluk */
+  }
+}
+.gallery-controls {
+    display: flex;                  /* Yatay düzen */
+    justify-content: space-between; /* Elemanları ayır */
+    align-items: center;            /* Dikeyde ortala */
+    margin-top: 20px;               /* Üst boşluk */
+}
+
+.gallery-prev, .gallery-next {
+    background-color: var(--primary-color); /* Arka plan */
+    color: white;                   /* İkon rengi */
+    border: none;                   /* Kenarlık yok */
+    width: 50px;                    /* Genişlik */
+    height: 50px;                   /* Yükseklik */
+    border-radius: 50%;             /* Yuvarlak */
+    font-size: 1.2rem;              /* İkon boyutu */
+    cursor: pointer;                /* El işareti */
+    transition: all 0.3s ease;      /* Geçiş efekti */
+    display: flex;                  /* İçeriği ortala */
+    align-items: center;            /* Dikeyde ortala */
+    justify-content: center;        /* Yatayda ortala */
+}
+
+.gallery-prev:hover, .gallery-next:hover {
+    background-color: var(--dark-green); /* Hover rengi */
+    transform: scale(1.1);          /* Büyütme efekti */
+}
+
+.gallery-dots {
+    display: flex;                  /* Yatay düzen */
+    gap: 10px;                      /* Noktalar arası boşluk */
+}
+
+.gallery-dot {
+    width: 12px;                    /* Nokta genişliği */
+    height: 12px;                   /* Nokta yüksekliği */
+    border-radius: 50%;             /* Yuvarlak */
+    background-color: var(--gray);  /* Renk */
+    cursor: pointer;                /* El işareti */
+    transition: all 0.3s ease;      /* Geçiş efekti */
+}
+
+.gallery-dot.active {
+    background-color: var(--primary-color); /* Aktif nokta rengi */
+    transform: scale(1.2);          /* Büyütme efekti */
+}
+
+/* PSİKOLOJİK DANIŞMANLIK */
+.counseling {
+    padding: 80px 0;                /* İç boşluk */
+    background-color: var(--light-green); /* Açık yeşil arka plan */
+}
+
+.counselors {
+    display: flex;                  /* Yatay düzen */
+    justify-content: center;        /* Ortala */
+    gap: 30px;                      /* Elemanlar arası boşluk */
+    flex-wrap: wrap;                /* Taşanları alt satıra al */
+    margin-bottom: 40px;            /* Alt boşluk */
+}
+
+.counselor-card {
+    background-color: var(--white); /* Arka plan */
+    border-radius: 8px;             /* Köşe yuvarlaklığı */
+    overflow: hidden;               /* Taşanları gizle */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Gölge */
+    width: 100%;                    /* Tam genişlik */
+    max-width: 500px;               /* Maksimum genişlik */
+    padding: 30px;                  /* İç boşluk */
+    text-align: center;             /* Ortalanmış içerik */
+}
+
+.counselor-card img {
+    width: 150px;                   /* Resim genişliği */
+    height: 150px;                  /* Resim yüksekliği */
+    border-radius: 50%;             /* Yuvarlak resim */
+    object-fit: cover;              /* Resmi kapla */
+    margin-bottom: 20px;            /* Alt boşluk */
+    border: 5px solid var(--light-green); /* Çerçeve */
+}
+
+.counselor-card h3 {
+    color: var(--primary-color);    /* İsim rengi */
+}
+
+.specialty {
+    font-weight: 600;               /* Kalın yazı */
+    color: var(--dark-green);       /* Uzmanlık rengi */
+    margin-bottom: 15px;            /* Alt boşluk */
+}
+
+.bio {
+    font-style: italic;             /* İtalik */
+    margin-bottom: 20px;            /* Alt boşluk */
+}
+
+/* SOSYAL MEDYA BUTONLARI */
+.social-buttons {
+    display: flex;                  /* Yatay düzen */
+    justify-content: center;        /* Ortala */
+    gap: 15px;                      /* Butonlar arası boşluk */
+    margin-top: 20px;               /* Üst boşluk */
+}
+
+.social-btn {
+    display: inline-flex;           /* İçeriği ortala */
+    align-items: center;            /* Dikeyde ortala */
+    justify-content: center;        /* Yatayda ortala */
+    width: 40px;                    /* Genişlik */
+    height: 40px;                   /* Yükseklik */
+    border-radius: 50%;             /* Yuvarlak */
+    color: white;                   /* İkon rengi */
+    font-size: 1.2rem;              /* İkon boyutu */
+    transition: all 0.3s ease;      /* Geçiş efekti */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); /* Hafif gölge */
+}
+
+/* WhatsApp - Yeşil */
+.social-btn.whatsapp {
+    background-color: #25D366;      /* WhatsApp yeşili */
+}
+
+/* Instagram - Gradient */
+.social-btn.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Instagram renkleri */
+}
+
+/* TikTok - Siyah */
+.social-btn.tiktok {
+    background-color: #000000;      /* TikTok siyahı */
+}
+
+/* Facebook - Mavi */
+.social-btn.facebook {
+    background-color: #1877F2;      /* Facebook mavisi */
+}
+
+.social-btn:hover {
+    transform: translateY(-3px) scale(1.1); /* Hafif yükselme ve büyüme */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Gölge artışı */
+}
+
+/* DANIŞMANLIK BİLGİSİ */
+.counseling-info {
+    text-align: center;             /* Ortalanmış */
+    max-width: 800px;               /* Maksimum genişlik */
+    margin: 0 auto;                 /* Ortala */
+    font-size: 1.1rem;              /* Yazı boyutu */
+}
+
+/* MEDYA BÖLÜMÜ */
+.media-section {
+    padding: 80px 0;                /* İç boşluk */
+}
+
+.media-grid {
+    display: grid;                  /* Izgara düzeni */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Esnek sütunlar */
+    gap: 30px;                      /* Elemanlar arası boşluk */
+}
+
+.media-card {
+    background-color: var(--white); /* Arka plan */
+    border-radius: 8px;             /* Köşe yuvarlaklığı */
+    overflow: hidden;               /* Taşanları gizle */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Gölge */
+    transition: transform 0.3s ease; /* Geçiş efekti */
+}
+
+.media-card:hover {
+    transform: translateY(-10px);   /* Yükselme efekti */
+}
+
+.media-card img {
+    width: 100%;                    /* Tam genişlik */
+    height: 180px;                  /* Sabit yükseklik */
+    object-fit: cover;              /* Resmi kapla */
+}
+
+/* VİDEO KONTEYNERİ */
+.video-container {
+    position: relative;             /* Pozisyon */
+    padding-bottom: 56.25%;         /* 16:9 oran */
+    height: 0;                      /* Yükseklik sıfırla */
+    overflow: hidden;               /* Taşanları gizle */
+}
+
+.video-container iframe {
+    position: absolute;             /* Pozisyon */
+    top: 0;                         /* Üstte */
+    left: 0;                        /* Solda */
+    width: 100%;                    /* Tam genişlik */
+    height: 100%;                   /* Tam yükseklik */
+}
+
+.media-card h3 {
+    padding: 15px 15px 5px;         /* İç boşluk */
+    color: var(--primary-color);    /* Başlık rengi */
+    font-size: 1.2rem;              /* Yazı boyutu */
+}
+
+.media-card p {
+    padding: 0 15px 15px;           /* İç boşluk */
+    color: var(--dark-gray);        /* Yazı rengi */
+    font-size: 0.9rem;              /* Yazı boyutu */
+}
+
+/* DEVAMINI OKU BUTONU */
+.read-more {
+    display: inline-block;          /* Satır içi blok */
+    padding: 10px 15px;             /* İç boşluk */
+    background-color: var(--primary-color); /* Arka plan */
+    color: var(--white);            /* Yazı rengi */
+    margin: 0 15px 15px;            /* Boşluklar */
+    border-radius: 4px;             /* Köşe yuvarlaklığı */
+    font-size: 0.9rem;              /* Yazı boyutu */
+    transition: background-color 0.3s ease; /* Geçiş efekti */
+}
+
+.read-more:hover {
+    background-color: var(--dark-green); /* Hover rengi */
+    color: var(--white);            /* Yazı rengi */
+}
+
+.read-more i {
+    margin-left: 5px;               /* İkon boşluğu */
+}
+
+/* DESTEK MODAL */
+.modal {
+    display: none;                  /* Varsayılan gizli */
+    position: fixed;                /* Sabit pozisyon */
+    z-index: 2000;                  /* Üstte kalma önceliği */
+    left: 0;                        /* Solda */
+    top: 0;                         /* Üstte */
+    width: 100%;                    /* Tam genişlik */
+    height: 100%;                   /* Tam yükseklik */
+    overflow: auto;                 /* Taşma durumunda kaydırma */
+    background-color: rgba(0, 0, 0, 0.5); /* Yarı şeffaf arka plan */
+}
+
+.modal-content {
+    background-color: var(--white); /* Arka plan */
+    margin: 10% auto;               /* Ortala ve boşluk */
+    padding: 30px;                  /* İç boşluk */
+    border-radius: 8px;             /* Köşe yuvarlaklığı */
+    width: 90%;                     /* Genişlik */
+    max-width: 500px;               /* Maksimum genişlik */
+    position: relative;             /* Pozisyon */
+}
+
+/* KAPATMA BUTONU */
+.close {
+    position: absolute;             /* Pozisyon */
+    right: 25px;                    /* Sağda */
+    top: 15px;                      /* Üstte */
+    color: var(--dark-gray);        /* İkon rengi */
+    font-size: 1.8rem;              /* İkon boyutu */
+    font-weight: bold;              /* Kalın */
+    cursor: pointer;                /* El işareti */
+}
+
+.close:hover {
+    color: var(--black);            /* Hover rengi */
+}
+
+/* IBAN BİLGİSİ */
+.iban-info {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.iban-box {
+    background-color: var(--light-green);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.copy-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.copy-btn:hover {
+    background-color: var(--dark-green);
+}
+
+.bank-info {
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    margin: 10px 0;
+}
+
+.note {
+    font-weight: 600;
+    color: var(--dark-green);
+    margin-top: 20px;
+}
+
+/* FOOTER (ALT KISIM) */
+footer {
+    background-color: var(--dark-green); /* Arka plan */
+    color: var(--white);            /* Yazı rengi */
+    padding: 60px 0 0;              /* İç boşluk */
+}
+
+.footer-content {
+    display: grid;                  /* Izgara düzeni */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Esnek sütunlar */
+    gap: 40px;                      /* Elemanlar arası boşluk */
+    margin-bottom: 40px;            /* Alt boşluk */
+}
+
+.footer-about h3 {
+    color: var(--white);            /* Başlık rengi */
+    font-size: 1.8rem;              /* Yazı boyutu */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    color: var(--white);
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--light-green);      /* Hover rengi */
+}
+
+/* FOOTER LİNKLER */
+.footer-links h3, .footer-contact h3 {
+    color: var(--white);            /* Başlık rengi */
+    font-size: 1.5rem;              /* Yazı boyutu */
+    margin-bottom: 20px;            /* Alt boşluk */
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;            /* Liste elemanı boşluğu */
+}
+
+.footer-links ul li a {
+    color: var(--white);            /* Link rengi */
+    transition: color 0.3s ease;    /* Renk geçişi */
+}
+
+.footer-links ul li a:hover {
+    color: var(--light-green);      /* Hover rengi */
+}
+
+/* İLETİŞİM BİLGİLERİ */
+.footer-contact p {
+    display: flex;                  /* Yatay düzen */
+    align-items: center;            /* Dikeyde ortala */
+    margin-bottom: 15px;            /* Alt boşluk */
+}
+
+.footer-contact i {
+    margin-right: 10px;             /* İkon boşluğu */
+    width: 20px;                    /* Sabit genişlik */
+    text-align: center;             /* İkonu ortala */
+}
+
+/* FOOTER ALT KISMI */
+.footer-bottom {
+    text-align: center;             /* Ortalanmış */
+    padding: 20px 0;                /* İç boşluk */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Üst kenarlık */
+}
+
+/* RESPONSIVE TASARIM - TABLET (992px ve altı) */
+@media (max-width: 992px) {
+    .about-content, .boycott-content {
+        flex-direction: column;     /* Dikey sıralama */
+    }
+    
+    .about-image {
+        order: -1;                  /* Görseli üste al */
+        margin-bottom: 30px;        /* Alt boşluk */
+    }
+    
+    .section-title {
+        font-size: 2rem;            /* Küçük başlık */
+    }
+}
+
+/* RESPONSIVE TASARIM - MOBİL (768px ve altı) */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;              /* Menüyü gizle */
+        position: absolute;         /* Pozisyon */
+        top: 80px;                  /* Header altında */
+        left: 0;                    /* Solda */
+        width: 100%;                /* Tam genişlik */
+        background-color: var(--white); /* Arka plan */
+        flex-direction: column;     /* Dikey menü */
+        padding: 20px 0;            /* İç boşluk */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* Gölge */
+    }
+    
+    nav ul.show {
+        display: flex;              /* Göster */
+    }
+    
+    nav ul li {
+        margin: 10px 0;             /* Dikey boşluk */
+        text-align: center;         /* Ortalanmış */
+    }
+    
+    .mobile-menu {
+        display: block;             /* Mobil menüyü göster */
+    }
+    
+    .hero {
+        padding: 150px 0 80px;      /* Daha az boşluk */
+    }
+    
+    .hero h1 {
+        font-size: 2.2rem;          /* Küçük başlık */
+    }
+    
+    .hero-buttons {
+        flex-direction: column;     /* Dikey butonlar */
+        gap: 15px;                  /* Buton arası boşluk */
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;                /* Tam genişlik */
+    }
+    
+    .slider-container {
+        height: 300px;              /* Daha küçük slider */
+    }
+    
+    .gallery-container {
+        height: 400px;              /* Daha küçük galeri */
+    }
+}
+
+/* RESPONSIVE TASARIM - KÜÇÜK MOBİL (576px ve altı) */
+@media (max-width: 576px) {
+    .hero {
+        padding: 120px 0 60px;      /* Daha az boşluk */
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;          /* Daha küçük başlık */
+    }
+    
+    .section-title {
+        font-size: 1.8rem;          /* Küçük başlık */
+        margin-bottom: 30px;        /* Daha az boşluk */
+    }
+    
+    .slider-container {
+        height: 250px;              /* Daha küçük slider */
+    }
+    
+    .slide-caption {
+        font-size: 1rem;            /* Küçük yazı */
+        padding: 15px 10px;         /* Daha az boşluk */
+    }
+    
+    .counselor-card {
+        padding: 20px;              /* Daha az boşluk */
+    }
+    
+    .social-buttons {
+        flex-direction: column;     /* Dikey sıralama */
+        align-items: center;        /* Ortala */
+        gap: 10px;                  /* Buton arası boşluk */
+    }
+    
+    .social-btn {
+        width: 36px;                /* Daha küçük buton */
+        height: 36px;               /* Daha küçük buton */
+        font-size: 1rem;            /* Daha küçük ikon */
+    }
+    
+    .modal-content {
+        padding: 20px 15px;         /* Daha az boşluk */
+    }
+    
+    .iban-box {
+        flex-direction: column;     /* Dikey sıralama */
+        gap: 10px;
+    }
+}

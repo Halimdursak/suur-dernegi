@@ -1,0 +1,433 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!-- HTML belgesinin başlangıcı, dil Türkçe olarak ayarlandı -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Karakter seti UTF-8, responsive tasarım için viewport ayarları -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Sayfa başlığı -->
+    <title>Şuur Derneği - İnsani Yardım Kuruluşu</title>
+    <!-- Font Awesome ikon kütüphanesi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS dosyasını bağlama -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Üst kısım: Sabit navigasyon çubuğu -->
+    <header>
+        <div class="container">
+            <!-- Logo ve dernek adı -->
+            <div class="logo">
+                <img src="resimler/logobuyuk.jpg" alt="Şuur Derneği Logo">
+                
+            </div>
+            <!-- Navigasyon menüsü -->
+            <nav>
+                <ul>
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                     <li><a href="#boycott">Boykot Eylemleri</a></li>
+                    <li><a href="#activities">Yardım Faaliyetleri</a></li>
+                    <li><a href="#counseling">Piskolojik Danışmanlık</a></li>
+                   
+                    <li><a href="#media">Basındaki Yerimiz</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                    <li><button class="donate-btn" id="donateBtn">Bağış Yap</button></li>
+                </ul>
+            </nav>
+            <!-- Mobil menü ikonu -->
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kahraman (Hero) bölümü: Ana görsel ve çağrı butonları -->
+    <section class="hero" id="home">
+        <div class="container">
+             
+            <div class="hero-content">
+                <h2>Mazlumların Yanında, Zalimlerin Karşısında</h2>
+                <p>Şuur Derneği olarak Gazze'den Afrika'ya, deprem bölgelerinden yetimhanelere kadar dünyanın dört bir yanında yardıma muhtaç insanlara el uzatıyoruz.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Bağış Yap</button>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hakkımızda bölümü: Dernek tanıtımı ve görsel -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Hakkımızda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Şuur Derneği, insani yardım alanında faaliyet gösteren bir sivil toplum kuruluşudur. Gazze'de, deprem bölgelerinde, Afrika'da ve dünyanın dört bir yanında yardıma muhtaç insanlara ulaşıyoruz.</p>
+                    <p>Etkin ve sürekli olarak hem sahada hem sosyal medyada mazlumların savunucusu olarak çalışıyoruz. Resmi kuruluşlarla iş birliği içinde projeler yürütüyor, su kuyuları açıyor, Kur'an-ı Kerim dağıtıyor ve psikolojik destek sağlıyoruz.</p>
+                </div>
+                <div class="about-image">
+                    <img src="resimler/hakkinda2.jpg" alt="Şuur Derneği Faaliyetleri">
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- Boykot eylemleri bölümü: Boykot açıklamaları ve medya galeri -->
+ <section class="boycott" id="boycott">
+    <div class="container">
+        <h2 class="section-title">Boykot Eylemlerimiz</h2>
+        <p class="section-subtitle">Zulme karşı duruşumuzun görsel tanıklığı</p>
+        
+        <div class="boycott-content">
+            <div class="media-wrapper">
+                <div class="media-container">
+                    <div class="media-item active">
+                        <img src="resimler/eylemlerimiz.jpg" alt="İstanbul Boykot Eylemi" 
+                             onerror="this.src='resimler/resim-yok.jpg'">
+                        <div class="image-caption">PETROLÜ KES - ZALİMLERİ RAHATSIZ ET</div>
+                    </div>
+                    <div class="media-item">
+                        <img src="resimler/eylemlerimiz2.jpg" alt="Ankara Boykot Eylemi"
+                             onerror="this.src='resimler/resim-yok.jpg'">
+                        <div class="image-caption">VATANDAŞLIK GÖREVİMİZ</div>
+                    </div>
+                    <div class="media-item">
+                        <img src="resimler/eylemlerimizkonusma.jpg" alt="Boykot Konuşması"
+                             onerror="this.src='resimler/resim-yok.jpg'">
+                        <div class="image-caption">BİZ YURTTAŞLAR OLARAK SORUMLUYUZ</div>
+                    </div>
+                </div>
+                <div class="media-controls">
+                    <button class="media-prev" aria-label="Önceki resim">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="media-dots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                    </div>
+                    <button class="media-next" aria-label="Sonraki resim">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Yardım faaliyetleri bölümü: Farklı projelerin görsellerle tanıtımı -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <h2 class="section-title">Yardım Faaliyetlerimiz</h2>
+            
+            <div class="activity-section">
+                <h3>Gazze Yardım Çalışmaları</h3>
+                <div class="activity-gallery">
+                    <div class="gallery-item">
+                        <img src="resimler/gazzeyemek.jpg" alt="Gazze Yardımı 1">
+                        <p>Gazze'ye gıda yardımı dağıtımı</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="resimler/gazzeyardimkoli.jpg" alt="Gazze Yardımı 2">
+                        <p>Tıbbi malzeme ulaştırma çalışmaları</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="resimler/gazzeyemek3.jpg" alt="Gazze Yardımı 3">
+                        <p>Yetim çocuklara destek</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>Afrika Su Kuyuları</h3>
+                <div class="activity-gallery">
+                    <div class="gallery-item">
+                        <img src="images/water1.jpg" alt="Su Kuyusu 1">
+                        <p>Nijer'de açılan su kuyusu</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/water2.jpg" alt="Su Kuyusu 2">
+                        <p>Çad'da su kuyusu açılışı</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/water3.jpg" alt="Su Kuyusu 3">
+                        <p>Su kuyusundan faydalanan çocuklar</p>
+                    </div>
+                </div>
+            </div>
+            <section class="boycott" id="boycott">
+        <div class="container">
+            <h2 class="section-title">afrika yardimlarimiz</h2>
+            <p class="section-subtitle">Zulme karşı duruşumuzun görsel tanıklığı</p>
+            
+            <div class="boycott-gallery">
+                <div class="gallery-container">
+                    <div class="gallery-slide active">
+                        <img src="resimler/eylemlerimiz.jpg" alt="İstanbul Boykot Eylemi">
+                        <div class="slide-caption">PETROLÜ KES - ZALİMLERİ RAHATSIZ ET</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="resimler/eylemlerimiz2.jpg" alt="Ankara Boykot Eylemi">
+                        <div class="slide-caption">VATANDAŞLIK GÖREVİMİZ</div>
+                    </div>
+                       <div class="gallery-slide">
+                        <img src="resimler/boykotetlemler1.jpg" alt="Ankara Boykot Eylemi">
+                        <div class="slide-caption">VATANDAŞLIK GÖREVİMİZ</div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="resimler/eylemlerimizkonusma.jpg" alt="Boykot Konuşması">
+                        <div class="slide-caption">BİZ YURTTAŞLAR OLARAK SORUMLUYUZ</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-controls">
+                    <button class="gallery-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="gallery-dots"></div>
+                    <button class="gallery-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+            <div class="activity-section">
+                <h3>Deprem Yardımları</h3>
+                <div class="activity-gallery">
+                    <div class="gallery-item">
+                        <img src="images/earthquake1.jpg" alt="Deprem Yardımı 1">
+                        <p>Hatay'da çadırkent kurulumu</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/earthquake2.jpg" alt="Deprem Yardımı 2">
+                        <p>Afetzedelere gıda dağıtımı</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/earthquake3.jpg" alt="Deprem Yardımı 3">
+                        <p>Yıkılan binalardan enkaz kaldırma</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="activity-section">
+                <h3>Gazze Kermeslerimiz</h3>
+                <div class="activity-gallery">
+                    <div class="gallery-item">
+                        <img src="images/kermes1.jpg" alt="Kermes 1">
+                        <p>İstanbul'da düzenlenen kermes</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/kermes2.jpg" alt="Kermes 2">
+                        <p>Ankara'da Gazze standı</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/kermes3.jpg" alt="Kermes 3">
+                        <p>Kermesten elde edilen gelirle alınan yardımlar</p>
+                    </div>
+                </div>
+            </div>
+
+    <section class="counseling" id="counseling">
+        <h2 class="section-title">Psikolojik Danışmanlık</h2>
+        <div class="counselors">
+            <div class="counselor-card" data-counselor="Dr. Ayşe Yılmaz">
+                <img src="resimler/piskopathalilpp.jpg" alt="Dr. Ayşe Yılmaz">
+                <h3>Dr. Ayşe Yılmaz</h3>
+                <p class="specialty">Travma ve Afet Psikolojisi Uzmanı</p>
+                <p class="bio">15 yıllık deneyimiyle afet bölgelerinde çalışmış, özellikle savaş mağduru çocuklarla terapi seansları yürütmektedir.</p>
+                <div class="social-buttons"></div>
+            </div>
+            <div class="counselor-card" data-counselor="Uzm. Psk. Mehmet Kaya">
+                <img src="resimler/kekoabipp.jpg" alt="Uzm. Psk. Mehmet Kaya">
+                <h3>Uzm. Psk. Mehmet Kaya</h3>
+                <p class="specialty">Aile ve Çocuk Psikolojisi Uzmanı</p>
+                <p class="bio">10 yıldır yetimhanelerde ve mülteci kamplarında çocuklarla çalışmakta, aile terapileri yürütmektedir.</p>
+                <div class="social-buttons"></div>
+            </div>
+        </div>
+        <div class="counseling-info">
+            <p>Psikolojik danışmanlık hizmetlerimiz ücretsiz olup, özellikle afet bölgelerinde, savaş mağdurlarına ve ihtiyaç sahiplerine yöneliktir. Randevu almak için iletişim bölümünden bize ulaşabilirsiniz.</p>
+        </div>
+    </section>
+   
+        </div>
+    </section>
+   
+
+    <!-- Medya bölümü: Basında yer alan haberler -->
+    <section class="media-section" id="media">
+        <div class="container">
+            <h2 class="section-title">Basındaki Yerimiz</h2>
+            
+            <div class="media-grid">
+                <div class="media-card">
+                    <img src="images/news1.jpg" alt="Haber 1">
+                    <h3>Gazze'ye Yardım Kampanyası</h3>
+                    <p>Yerel gazetede çıkan haberimiz</p>
+                    <a href="#" class="read-more">Devamını Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="media-card">
+                    <img src="images/news2.jpg" alt="Haber 2">
+                    <h3>Su Kuyusu Projemiz</h3>
+                    <p>Ulusal kanalda yayınlanan röportaj</p>
+                    <a href="#" class="read-more">Devamını Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="media-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/example" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h3>Deprem Yardımları</h3>
+                    <p>TV programında projelerimiz</p>
+                    <a href="#" class="read-more">Devamını İzle <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="media-card">
+                    <img src="images/news3.jpg" alt="Haber 3">
+                    <h3>Boykot Çağrımız</h3>
+                    <p>Dergide yayınlanan makale</p>
+                    <a href="#" class="read-more">Devamını Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bağış bölümü: Bağış seçenekleri ve form -->
+    <section class="donation">
+        <div class="container">
+            <div class="donation-box">
+                <h2>Bir Damla Su, Bir Lokma Ekmek İçin Bağış Yapın</h2>
+                <p>Yaptığınız her bağış, bir insanın hayatını değiştirir. Şuur Derneği olarak bağışlarınızı en hızlı ve en doğru şekilde ihtiyaç sahiplerine ulaştırıyoruz.</p>
+                <div class="donation-options">
+                    <button class="donation-option">100 TL</button>
+                    <button class="donation-option">250 TL</button>
+                    <button class="donation-option">500 TL</button>
+                    <button class="donation-option">1000 TL</button>
+                    <div class="custom-donation">
+                        <input type="number" placeholder="Özel Miktar (TL)">
+                        <button class="btn-primary">Bağış Yap</button>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <img src="images/payment-methods.png" alt="Ödeme Yöntemleri">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt kısım: İletişim bilgileri ve sosyal medya -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>Şuur Derneği</h3>
+                    <p>Mazlumların yanında, zalimlerin karşısında duran bir insani yardım kuruluşuyuz.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Hızlı Linkler</h3>
+                    <ul>
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                        <li><a href="#activities">Faaliyetler</a></li>
+                        <li><a href="#boycott">Boykot</a></li>
+                        <li><a href="#media">Basındaki Yerimiz</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>İletişim</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Örnek Mah. Yardım Sokak No:1 İstanbul/Türkiye</p>
+                    <p><i class="fas fa-phone"></i> 0212 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@suurdernegi.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Şuur Derneği. Tüm hakları saklıdır.</p>
+                <p>Kuruluş No: 1234567890</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bağış modal penceresi -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <h2>Bağış Yap</h2>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label for="amount">Bağış Miktarı (TL)</label>
+                    <input type="number" id="amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="project">Proje Seçin (Opsiyonel)</label>
+                    <select id="project">
+                        <option value="">Genel Bağış</option>
+                        <option value="gaza">Gazze Yardımları</option>
+                        <option value="africa">Afrika Su Kuyuları</option>
+                        <option value="earthquake">Deprem Yardımları</option>
+                        <option value="quran">Kur'an-ı Kerim Dağıtımı</option>
+                        <option value="orphan">Yetim Sponsorluğu</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Bağış Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript dosyasını bağlama -->
+    <script src="js/script.js"></script>
+</body>
+</html>
